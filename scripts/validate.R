@@ -10,31 +10,16 @@ validate_project <- function(root, runner = run_validation_step) {
   previous_directory <- getwd()
   on.exit(setwd(previous_directory), add = TRUE)
   setwd(root)
-  # Local checks never need credentials, SMTP delivery, or GitHub write access.
-  secret_names <- c("ESV_API_TOKEN", "GMAIL_SMTP_USER", "GMAIL_SMTP_APP_PASSWORD",
-                    "KYLEVERSE_NOTIFICATION_EMAIL", "GH_TOKEN", "GITHUB_TOKEN")
-  previous <- Sys.getenv(secret_names, unset = NA_character_)
-  on.exit({
-    Sys.unsetenv(secret_names)
-    present <- !is.na(previous)
-    if (any(present)) do.call(Sys.setenv, as.list(previous[present]))
-  }, add = TRUE)
-  Sys.unsetenv(secret_names)
-
-  tools <- Sys.which(c("Rscript", "python3", "quarto"))
-  if (any(!nzchar(tools))) stop("Install Rscript, python3, and Quarto before validating.", call. = FALSE)
-  if (!all(vapply(c("jsonlite", "curl"), requireNamespace, logical(1), quietly = TRUE)))
-    stop("Install the existing R packages jsonlite and curl before validating.", call. = FALSE)
+  tools <- Sys.which(c("Rscript", "quarto"))
+  if (any(!nzchar(tools))) stop("Install Rscript and Quarto before validating.", call. = FALSE)
   r_tests <- sort(list.files("tests", pattern = "^test_.*\\.R$", full.names = TRUE))
   if (!length(r_tests)) stop("No R test suites found.", call. = FALSE)
-  steps <- list(list(label = "Curated catalog", tool = "Rscript", args = c("scripts/curation.R", "validate")))
-  for (test in r_tests)
-    steps[[length(steps) + 1L]] <- list(label = paste("R tests:", basename(test)), tool = "Rscript", args = test)
+  steps <- lapply(r_tests, function(test) {
+    list(label = paste("R tests:", basename(test)), tool = "Rscript", args = test)
+  })
   steps <- c(steps, list(
-    list(label = "Python Scripture tests", tool = "python3", args = c("-B", "-m", "unittest", "discover", "-s", "tests", "-v")),
     list(label = "Quarto website render", tool = "quarto", args = "render"),
-    list(label = "Generated internal links", tool = "Rscript", args = "scripts/check_links.R"),
-    list(label = "ESV rendered-output verification", tool = "python3", args = c("-B", "scripts/verse_of_day.py", "verify-output"))
+    list(label = "Generated internal links", tool = "Rscript", args = "scripts/check_links.R")
   ))
   for (i in seq_along(steps)) {
     step <- steps[[i]]
@@ -56,7 +41,7 @@ if (sys.nframe() == 0L) {
     root <- dirname(dirname(normalizePath(script, mustWork = TRUE)))
     validate_project(root)
   }, error = function(error) {
-    message("Validation could not complete. Check required tools, R packages, and project access. Sensitive error details were suppressed.")
+    message("Validation could not complete. Check required tools and project access. Sensitive error details were suppressed.")
     1L
   })
   quit(status = status)

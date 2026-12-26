@@ -110,14 +110,6 @@ body:has(.hero-content) main {
   padding-top: 0 !important;
 }
 
-.music-card {
-  background: var(--sage);
-}
-
-.reading-card {
-  background: var(--peach);
-}
-
 /* Explore cards */
 
 .explore-section {
@@ -130,34 +122,34 @@ body:has(.hero-content) main {
 
 .explore-section h2 {
   margin-bottom: 2rem;
-}
-
-.explore-grid,
-.enjoying-grid {
-  display: grid;
-  gap: 1.5rem;
+  font-size: 2.8rem;
+  color: var(--ink);
+  border-bottom: none !important;
 }
 
 .explore-grid {
+  display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
 }
 
 .explore-card,
-.enjoying-card {
-  padding: 2rem;
+.project-tile {
   border-radius: 12px;
-}
-
-.explore-card {
-  min-height: 240px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
   transition: transform 0.3s ease,
               box-shadow 0.3s ease;
 }
 
-.explore-card:hover {
+.explore-card {
+  min-height: 240px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.explore-card:hover,
+.project-tile:hover {
   transform: translateY(-6px);
   box-shadow: 0 10px 25px rgba(80, 74, 67, 0.12);
 }
@@ -176,8 +168,7 @@ body:has(.hero-content) main {
   margin-bottom: 0.5rem;
 }
 
-.explore-card p,
-.enjoying-card p {
+.explore-card p {
   font-size: 0.95rem;
   color: var(--ink);
 }
@@ -186,53 +177,6 @@ body:has(.hero-content) main {
   color: #506A58;
   font-weight: 700;
   margin-top: auto;
-}
-
-/* Currently enjoying */
-
-.enjoying-section {
-  width: 90%;
-  max-width: 1600px;
-  margin: 4rem auto 7rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--sage);
-}
-
-.explore-section h2,
-.enjoying-section h2 {
-  font-size: 2.8rem;
-  color: var(--ink);
-  border-bottom: none !important;
-}
-
-.enjoying-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: 2.5rem;
-}
-
-.enjoying-card {
-  min-height: 220px;
-  border: 1px solid rgba(80, 74, 67, 0.08);
-  transition: transform 0.3s ease;
-}
-
-.enjoying-card:hover {
-  transform: translateY(-5px);
-}
-
-.enjoying-card h3 {
-  font-size: 2rem;
-  color: var(--ink);
-  margin-bottom: 0.7rem;
-}
-
-.joys-card {
-  background: var(--sand);
-}
-
-.enjoying-card h3 svg,
-.enjoying-card h3 i {
-  margin-right: 0.45rem;
 }
 
 /* About introduction */
@@ -255,64 +199,114 @@ body:has(.about-intro) main.content {
   margin-bottom: 1.5rem;
 }
 
-/* Verse of the Day */
+/* Projects gallery */
 
-.verse-card {
-  max-width: 640px;
-  margin: 2.5rem auto 0;
-  padding: 1.25rem;
+body:has(.projects-layout) #title-block-header {
+  display: none;
+}
+
+body:has(.projects-layout) main.content {
+  max-width: 1120px;
+  width: 100%;
+}
+
+.projects-layout {
+  padding: 3rem clamp(1rem, 3vw, 2rem) 5rem;
+}
+
+.projects-layout h1,
+.projects-layout h2 {
+  margin: 0 0 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--ink);
+  color: var(--ink);
+  font-size: clamp(2.2rem, 4vw, 3.25rem);
+  line-height: 1.15;
+}
+
+.projects-layout h2 {
+  margin-top: 3rem;
+}
+
+.project-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.project-tile {
+  min-width: 0;
+  min-height: 12.5rem;
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: var(--sage);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.project-tile:nth-child(3n + 2) {
+  background: var(--sand);
+}
+
+.project-tile:nth-child(3n) {
   background: var(--peach);
-  border-radius: 3px;
-  box-shadow: 0 6px 18px rgba(80, 74, 67, 0.1);
+}
+
+.project-tile:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.project-tile:focus-visible {
+  outline: 3px solid var(--sage-text);
+  outline-offset: 3px;
+}
+
+.project-tile-icon {
+  width: 6.5rem;
+  height: 6.5rem;
+  object-fit: contain;
+}
+
+.project-tile-label {
+  display: block;
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.15rem, 2vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.2;
   overflow-wrap: anywhere;
 }
 
-.verse-card h2 {
-  margin: 0 0 0.5rem;
-  padding: 0;
-  border: 0;
-  font-size: 2rem;
-  color: var(--ink);
+.project-tile-arrow {
+  display: inline-block;
+  margin-left: 0.25rem;
 }
 
-.verse-accent {
-  float: right;
-  color: #506A58;
-  font-size: 1.5rem;
+@media (max-width: 850px) {
+  .project-tile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-.verse-card .verse-text {
-  margin: 1.25rem 0;
-  padding: 0;
-  border: 0;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.4rem;
-  line-height: 1.5;
-  color: var(--ink);
-  white-space: pre-wrap;
-}
+@media (max-width: 480px) {
+  .project-tile-grid {
+    grid-template-columns: 1fr;
+  }
 
-.verse-card p {
-  font-family: 'Nunito Sans', sans-serif;
-  font-size: 0.85rem;
-  line-height: 1.6;
-  color: var(--ink);
-}
-
-.verse-card .verse-reference {
-  font-weight: 700;
-}
-
-.verse-card .verse-attribution {
-  margin-bottom: 0;
-  font-size: 0.75rem;
+  .project-tile {
+    min-height: 10.5rem;
+  }
 }
 
 /* Responsive layouts */
 
 @media (max-width: 768px) {
-  .explore-grid,
-  .enjoying-grid {
+  .explore-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -321,7 +315,22 @@ body:has(.about-intro) main.content {
 
 @media (prefers-reduced-motion: reduce) {
   .explore-card,
-  .enjoying-card {
+  .project-tile {
     transition: none;
   }
 }
+
+/* Writing */
+.writing-feed { padding: 1rem 0 4rem; }
+.writing-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 2rem; }
+.writing-controls select { background: var(--cream); color: var(--ink); border: 1px solid var(--sage-text); border-radius: 6px; padding: 0.45rem 0.7rem; }
+.writing-card-item { padding: 1.25rem 0; border-bottom: 1px solid var(--sage); }
+.writing-card-item h2 { margin: 0 0 0.35rem; padding: 0; border: 0; font-size: 2rem; }
+.writing-card-item a { color: var(--ink); text-decoration: none; }
+.writing-card-item a:hover { color: var(--sage-text); text-decoration: underline; }
+.writing-meta { font-size: 0.95rem; color: var(--sage-text); margin: 0; }
+.writing-article { margin-top: 2rem; overflow-wrap: anywhere; }
+.writing-article > h2 { font-size: clamp(2rem, 5vw, 3rem); }
+.writing-body { margin-top: 2rem; }
+.writing-body p { color: var(--ink); }
+.writing-body pre { overflow: auto; }

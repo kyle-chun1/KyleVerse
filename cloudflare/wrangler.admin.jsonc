@@ -1,0 +1,10 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "kyleverse-admin",
+  "main": "admin.mjs",
+  "compatibility_date": "2026-12-25",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "admin.kyleverse.me", "custom_domain": true }],
+  "d1_databases": [{ "binding": "POSTS", "database_name": "kyleverse-posts", "database_id": "dd258b61-e634-4241-9861-3bb4e522f0d4", "migrations_dir": "migrations" }]
+}

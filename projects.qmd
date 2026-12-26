@@ -1,19 +1,84 @@
 ---
 title: "Projects"
+page-layout: full
 ---
 
-# My Projects
+:::: projects-layout
 
-A collection of things I'm working on.
+# Projects
 
-## Project 1: Statistical Visualizations
+```{=html}
+<div class="project-tile-grid">
+  <a class="project-tile" href="projects/gto-satellite.html">
+    <img class="project-tile-icon" src="images/project-icons/gto-satellite.svg" alt="">
+    <span class="project-tile-label">GTO Satellite <span class="project-tile-arrow" aria-hidden="true">→</span></span>
+  </a>
+  <a class="project-tile" href="projects/superset.html">
+    <img class="project-tile-icon" src="images/project-icons/superset.svg" alt="">
+    <span class="project-tile-label">Superset <span class="project-tile-arrow" aria-hidden="true">→</span></span>
+  </a>
+  <a class="project-tile" href="projects/llm-lab.html">
+    <img class="project-tile-icon" src="images/project-icons/llm-lab.svg" alt="">
+    <span class="project-tile-label">Kyle&#x27;s LLM Lab <span class="project-tile-arrow" aria-hidden="true">→</span></span>
+  </a>
+</div>
+```
 
-Experiments with R and data visualization.
+## Creative
 
-## Project 2: Photography
+```{=html}
+<div class="project-tile-grid">
+  <a class="project-tile" href="projects/photo.html">
+    <img class="project-tile-icon" src="images/project-icons/photo.svg" alt="">
+    <span class="project-tile-label">Photo <span class="project-tile-arrow" aria-hidden="true">→</span></span>
+  </a>
+  <a class="project-tile" href="projects/video.html">
+    <img class="project-tile-icon" src="images/project-icons/video.svg" alt="">
+    <span class="project-tile-label">Video <span class="project-tile-arrow" aria-hidden="true">→</span></span>
+  </a>
+  <a class="project-tile" href="projects/music.html">
+    <img class="project-tile-icon" src="images/project-icons/music.svg" alt="">
+    <span class="project-tile-label">Music <span class="project-tile-arrow" aria-hidden="true">→</span></span>
+  </a>
+</div>
+```
 
-A collection of my favorite photographs.
+## Health
 
-## Project 3: Coming Soon
+```{=html}
+<div class="project-tile-grid">
+  <a class="project-tile" href="projects/cardio.html">
+    <img class="project-tile-icon" src="images/project-icons/cardio.svg" alt="">
+    <span class="project-tile-label">Cardio <span class="project-tile-arrow" aria-hidden="true">→</span></span>
+  </a>
+  <a class="project-tile" href="projects/strength.html">
+    <img class="project-tile-icon" src="images/project-icons/strength.svg" alt="">
+    <span class="project-tile-label">Strength <span class="project-tile-arrow" aria-hidden="true">→</span></span>
+  </a>
+  <a class="project-tile" href="projects/sport.html">
+    <img class="project-tile-icon" src="images/project-icons/sport.svg" alt="">
+    <span class="project-tile-label">Sport <span class="project-tile-arrow" aria-hidden="true">→</span></span>
+  </a>
+</div>
+```
 
-Something interesting will go here!
+## Strategy
+
+```{=html}
+<div class="project-tile-grid">
+  <a class="project-tile" href="projects/poker.html">
+    <img class="project-tile-icon" src="images/project-icons/poker.svg" alt="">
+    <span class="project-tile-label">Poker <span class="project-tile-arrow" aria-hidden="true">→</span></span>
+  </a>
+  <a class="project-tile" href="projects/super-smash-bros.html">
+    <img class="project-tile-icon" src="images/project-icons/super-smash-bros.svg" alt="">
+    <span class="project-tile-label">Super Smash Bros <span class="project-tile-arrow" aria-hidden="true">→</span></span>
+  </a>
+  <a class="project-tile" href="projects/league-of-legends.html">
+    <img class="project-tile-icon" src="images/project-icons/league-of-legends.svg" alt="">
+    <span class="project-tile-label">League of Legends <span class="project-tile-arrow" aria-hidden="true">→</span></span>
+  </a>
+</div>
+```
+
+::::

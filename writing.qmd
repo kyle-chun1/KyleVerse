@@ -1,3 +1,10 @@
 ---
 title: "Writing"
 ---
+
+```{=html}
+<div class="writing-feed" id="writing-feed" aria-live="polite">
+  <p>Loading writing…</p>
+</div>
+<script src="assets/writing.js" defer></script>
+```

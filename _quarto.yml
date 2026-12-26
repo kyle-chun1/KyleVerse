@@ -1,10 +1,9 @@
 
 project:
   type: website
-  pre-render:
-    - python3 scripts/verse_of_day.py render
   render:
     - "*.qmd"
+    - "projects/*.qmd"
     - "!photography.qmd"
   resources:
     - "!scripts/"
@@ -12,6 +11,12 @@ project:
     - "!data/"
     - "!docs/"
     - "!_verse/"
+    - "!cloudflare/"
+    - "!node_modules/"
+    - "!package.json"
+    - "!package-lock.json"
+    - "!**/.wrangler/"
+    - "assets/writing.js"
 
 website:
   title: "Kyle's World"
@@ -27,9 +32,6 @@ website:
         href: projects.qmd
       - text: Writing
         href: writing.qmd
-
-filters:
-  - scripts/verse-of-day.lua
 
 format:
   html:

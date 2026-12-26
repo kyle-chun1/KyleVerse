@@ -9,10 +9,16 @@ _site/
 .DS_Store
 ~$*.docx
 
-# Generated ESV response and card: never commit Scripture caches or secrets.
+# Keep retired local artifacts, generated caches, and credentials out of source control.
 /_verse/
 __pycache__/
 .env
 .env.*
 
 /.quarto/
+
+# Cloudflare local runtime state and secrets
+node_modules/
+.wrangler/
+.dev.vars
+.dev.vars.*
