@@ -3,7 +3,6 @@ title: "Home"
 title-block-banner: false
 title-block-style: none
 page-layout: full
-current-bible-book: "Isaiah"
 ---
 
 :::::::: hero-content
@@ -33,38 +32,6 @@ My technical work, personal goals, and hobbies.
 A collection of blogs, short-stories, and prayers.
 
 [Explore →](writing.qmd)
-:::
-::::::
-:::::::
-
-::::::: enjoying-section
-## Currently
-
-Some of my small, recent joys.
-
-:::::: enjoying-grid
-::: {.enjoying-card .music-card}
-### {{< fa headphones >}} On repeat
-
-*I've been listening to*
-
-"Godspeed" by Frank Ocean
-:::
-
-::: {.enjoying-card .reading-card}
-### {{< fa book-open >}} On my heart
-
-*I'm reading through the Book of*
-
-{{< meta current-bible-book >}}
-:::
-
-::: {.enjoying-card .joys-card}
-### {{< fa mug-hot >}} One blessing
-
-*I'm so thankful for*
-
-morning praise and prayer
 :::
 ::::::
 :::::::

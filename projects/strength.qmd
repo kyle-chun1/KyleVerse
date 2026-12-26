@@ -1,0 +1,7 @@
+---
+title: "Strength"
+---
+
+[← Back to Projects](../projects.qmd)
+
+More to come.
